@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from './auth.service';
+import { AdminPanelComponent } from "./admin-panel/admin-panel.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, AdminPanelComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -30,7 +31,7 @@ export class AppComponent {
     this.auth.login(this.usernameInput().trim(), this.passwordInput().trim());
   }
 
-  login(): void {
+  logout(): void {
     this.auth.logout();
   }
 }
