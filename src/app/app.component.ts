@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { AuthService } from './auth.service';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,27 @@ import { RouterOutlet } from '@angular/router';
 })
 export class AppComponent {
   title = 'student-auth-demo';
+
+  usernameInput = signal("");
+  passwordInput = signal("");
+
+  private auth = inject(AuthService);
+
+  currentUser = this.auth.currentUser;
+  isAuthenticated = this.auth.isAuthenticated;
+  isAdmin = this.auth.isAdmin;
+  isLoading = this.auth.isLoading;
+  errorMessage = this.auth.errorMessage;
+  demoAccounts = this.auth.demoAccounts;
+
+  canSubmit = computed(() => this.usernameInput().trim() !== "" && this.passwordInput().trim() !== "");
+
+  submit(): void {
+    if (!this.canSubmit() || this.isLoading()) return;
+    this.auth.login(this.usernameInput().trim(), this.passwordInput().trim());
+  }
+
+  login(): void {
+    this.auth.logout();
+  }
 }
